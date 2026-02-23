@@ -1,0 +1,43 @@
+# Reg2Req Interactive — Configuration
+# -----------------------------------
+
+app:
+  title: "Reg2Req Interactive"
+  subtitle: "Regulatory Requirements Extraction — TUM Format"
+  version: "1.0.0"
+
+llm:
+  openai:
+    model: "gpt-4.1-mini"
+    max_tokens: 4096
+    temperature: 0.0
+    max_rpm: 450
+
+  gemini:
+    model: "gemini-2.5-flash"
+    max_tokens: 8192            # Response tokens (input can be ~1M)
+    temperature: 0.0
+    max_rpm: 250
+
+  # Default provider per approach
+  defaults:
+    long_context: "gemini"      # Needs 1M context window
+    template: "gemini"          # Can use either
+    rag: "gemini"               # Can use either
+
+extraction:
+  # Max retries for LLM calls
+  max_retries: 3
+  # Token limit warning threshold (for a single regulation)
+  token_warning_threshold: 900000
+
+rag:
+  # ChromaDB settings
+  collection_name: "regulations"
+  embedding_model: "all-MiniLM-L6-v2"
+  top_k: 20
+  chunk_overlap: 100
+
+export:
+  output_dir: "data/outputs"
+  filename_template: "{product}_{approach}_{timestamp}.xlsx"

@@ -1,0 +1,218 @@
+# Regulation sources — copied from Reg2Req_Excel_Pipeline
+# Maps regulation names to metadata for filtering and display
+
+regulations:
+  # === Product safety & substances ===
+  WEEE:
+    full_name: "Waste Electrical and Electronic Equipment Directive"
+    celex: "32012L0019"
+    category: "product_safety"
+    priority: high
+    applies_to: ["electronics", "electrical_equipment"]
+
+  RoHS:
+    full_name: "Restriction of Hazardous Substances Directive"
+    celex: "32011L0065"
+    category: "product_safety"
+    priority: high
+    applies_to: ["electronics", "electrical_equipment"]
+
+  REACH:
+    full_name: "Registration, Evaluation, Authorisation and Restriction of Chemicals"
+    celex: "32006R1907"
+    category: "product_safety"
+    priority: high
+    applies_to: ["chemicals", "electronics", "consumer_products", "automotive", "machinery"]
+
+  CLP:
+    full_name: "Classification, Labelling and Packaging Regulation"
+    celex: "32008R1272"
+    category: "product_safety"
+    priority: medium
+    applies_to: ["chemicals", "consumer_products"]
+
+  POP:
+    full_name: "Persistent Organic Pollutants Regulation"
+    celex: "32019R1021"
+    category: "product_safety"
+    priority: medium
+    applies_to: ["chemicals", "electronics"]
+
+  GPSR:
+    full_name: "General Product Safety Regulation"
+    celex: "32023R0988"
+    category: "product_safety"
+    priority: high
+    applies_to: ["consumer_products", "electronics", "machinery"]
+
+  # === Ecodesign & energy ===
+  Ecodesign:
+    full_name: "Ecodesign Directive for Energy-related Products"
+    celex: "32009L0125"
+    category: "ecodesign"
+    priority: high
+    applies_to: ["electronics", "electrical_equipment", "energy_products"]
+
+  ESPR:
+    full_name: "Ecodesign for Sustainable Products Regulation"
+    celex: "32024R1781"
+    category: "ecodesign"
+    priority: high
+    applies_to: ["consumer_products", "electronics", "textiles"]
+
+  EnergyLabelling:
+    full_name: "Energy Labelling Regulation"
+    celex: "32017R1369"
+    category: "ecodesign"
+    priority: medium
+    applies_to: ["electronics", "electrical_equipment", "energy_products"]
+
+  # === Circular economy & waste ===
+  BatteryReg:
+    full_name: "Battery and Waste Batteries Regulation"
+    celex: "32023R1542"
+    category: "circular_economy"
+    priority: high
+    applies_to: ["batteries", "electronics", "automotive"]
+
+  WasteFramework:
+    full_name: "Waste Framework Directive (amended)"
+    celex: "32018L0851"
+    category: "circular_economy"
+    priority: medium
+    applies_to: ["consumer_products", "electronics", "packaging"]
+
+  PPWR:
+    full_name: "Packaging and Packaging Waste Regulation"
+    celex: "32025R0040"
+    category: "circular_economy"
+    priority: medium
+    applies_to: ["packaging", "consumer_products"]
+
+  MachineryReg:
+    full_name: "Machinery Regulation"
+    celex: "32023R1230"
+    category: "product_safety"
+    priority: medium
+    applies_to: ["machinery", "industrial_equipment"]
+
+  # === EU Green Deal - Climate & environment ===
+  ClimateLaw:
+    full_name: "European Climate Law"
+    celex: "32021R1119"
+    category: "climate"
+    priority: high
+    applies_to: ["all"]
+
+  CBAM:
+    full_name: "Carbon Border Adjustment Mechanism"
+    celex: "32023R0956"
+    category: "climate"
+    priority: high
+    applies_to: ["steel", "cement", "aluminium", "fertilizers", "energy"]
+
+  DeforestationReg:
+    full_name: "EU Deforestation Regulation"
+    celex: "32023R1115"
+    category: "climate"
+    priority: medium
+    applies_to: ["wood", "rubber", "palm_oil", "soy", "cocoa", "coffee", "cattle"]
+
+  FGas:
+    full_name: "Fluorinated Greenhouse Gases Regulation"
+    celex: "32024R0573"
+    category: "climate"
+    priority: medium
+    applies_to: ["hvac", "refrigeration", "electronics"]
+
+  # === Corporate reporting & due diligence ===
+  EU_Taxonomy:
+    full_name: "EU Taxonomy Regulation"
+    celex: "32020R0852"
+    category: "reporting"
+    priority: high
+    applies_to: ["all"]
+
+  CSRD:
+    full_name: "Corporate Sustainability Reporting Directive"
+    celex: "32022L2464"
+    category: "reporting"
+    priority: high
+    applies_to: ["all"]
+
+  CSDDD:
+    full_name: "Corporate Sustainability Due Diligence Directive"
+    celex: "32024L1760"
+    category: "reporting"
+    priority: high
+    applies_to: ["all"]
+
+  # === German national laws ===
+  ElektroG:
+    full_name: "Elektro- und Elektronikgerätegesetz"
+    slug: "elektrog_2015"
+    category: "product_safety"
+    priority: high
+    applies_to: ["electronics", "electrical_equipment"]
+
+  BattG:
+    full_name: "Batteriegesetz"
+    slug: "battg"
+    category: "circular_economy"
+    priority: high
+    applies_to: ["batteries", "electronics"]
+
+  LkSG:
+    full_name: "Lieferkettensorgfaltspflichtengesetz"
+    slug: "lksg"
+    category: "reporting"
+    priority: medium
+    applies_to: ["all"]
+
+  VerpackG:
+    full_name: "Verpackungsgesetz"
+    slug: "verpackg"
+    category: "circular_economy"
+    priority: medium
+    applies_to: ["packaging", "consumer_products"]
+
+  ChemG:
+    full_name: "Chemikaliengesetz"
+    slug: "chemg"
+    category: "product_safety"
+    priority: medium
+    applies_to: ["chemicals"]
+
+# Product categories for filtering
+product_categories:
+  electronics:
+    label: "Electronics & Electrical Equipment"
+    subcategories: ["consumer_electronics", "industrial_electronics", "sensors", "pcb", "power_supply"]
+
+  automotive:
+    label: "Automotive & E-Mobility"
+    subcategories: ["ev_drivetrain", "battery_system", "charging", "body_structure", "adas"]
+
+  machinery:
+    label: "Machinery & Industrial Equipment"
+    subcategories: ["production_machines", "robots", "pumps", "compressors", "tooling"]
+
+  consumer_products:
+    label: "Consumer Products"
+    subcategories: ["household_appliances", "furniture", "toys", "sports_equipment", "textiles"]
+
+  batteries:
+    label: "Batteries & Energy Storage"
+    subcategories: ["li_ion", "lead_acid", "fuel_cells", "supercapacitors"]
+
+  chemicals:
+    label: "Chemicals & Materials"
+    subcategories: ["raw_materials", "coatings", "adhesives", "plastics", "composites"]
+
+  packaging:
+    label: "Packaging"
+    subcategories: ["primary_packaging", "transport_packaging", "reusable_packaging"]
+
+  energy_products:
+    label: "Energy-related Products"
+    subcategories: ["hvac", "lighting", "motors", "heat_exchangers"]
